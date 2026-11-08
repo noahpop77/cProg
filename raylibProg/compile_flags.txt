@@ -1,0 +1,2 @@
+-std=c11
+-Ivendor/raylib-6.2/src
