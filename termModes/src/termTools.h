@@ -142,7 +142,7 @@ void titlecard(int argc, char **argv) {
     printf("\r\n");
 
     for (int i = 0; i < argc; i++) {
-        if (strcmpr(argv[i], "-titlecard")) {
+        if (strcmpr(argv[i], "--titlecard")) {
             for (int title = i + 1; title < argc; title++) {
                 printCenterText(argv[title]);
             }
@@ -240,12 +240,12 @@ void printBox(char *input_string) {
 
 // Box Handler
 // 3 code paths---------------------
-// 1. -box is there, text is valid
-// 2. -box is there, text isnt valid
-// 3. no -box
+// 1. --box is there, text is valid
+// 2. --box is there, text isnt valid
+// 3. no --box
 int cliFlagChecker(int argc, char **argv) {
     for (int i = 0; i < argc; i++) {
-        if (strcmpr(argv[i], "-box")) {
+        if (strcmpr(argv[i], "--box")) {
             if ((i+1) >= argc) {
                 // 2
                 return 1;
@@ -256,7 +256,7 @@ int cliFlagChecker(int argc, char **argv) {
                 // 1
                 return 2;
             }
-        } else if (strcmpr(argv[i], "-titlecard")) {
+        } else if (strcmpr(argv[i], "--titlecard")) {
             if ((i+1) >= argc) {
                 // 2
                 return 1;
@@ -266,6 +266,8 @@ int cliFlagChecker(int argc, char **argv) {
                 // 1
                 return 2;
             }
+        } else if (strcmpr(argv[i], "--help")){
+            return 0;
         }
     }
     // 3

@@ -139,15 +139,27 @@ int main(int argc, char **argv)
     int cliStatus = cliFlagChecker(argc, argv);
     if (cliStatus == 1) {
         exitCustomTermMode(termSettings);
-        printf("No valid input for -box provided\r\n");
+        printf("No valid input for --box provided\r\n");
         return 1;
     } else if (cliStatus == 2) { 
         char key;
         while ((key = getchar()) != 'q'){}
         exitCustomTermMode(termSettings);
         return 0;
+    } else if (cliStatus == 0) {
+        exitCustomTermMode(termSettings);
+        printf("Fun Terminal Printing Tool\r\n");
+        printf("--help\r\n");
+        printf("\tYour looking at it\r\n");
+        printf("--box \"I am no builde\"wow\"r\" \r\n");
+        printf("\tPrints the text line by line inside of a red box that is\r\n");
+        printf("\tequidistant to all sides of the terminal. The terminal box flexes.\r\n");
+        printf("--titlecard \"Red\" \"Is\" \"Rising\" \r\n");
+        printf("\tPrints a red line equidistant to the top and bottom of the terminal \r\n");
+        printf("\twith the contents of the following CLI arguments as list items\r\n");
+        return 0;
     }
-
+    
     printBar(termSize.termWidth);
     printCenterText("BENOS");
     printCenterText("Welcome to ALT mode!");
