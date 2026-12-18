@@ -75,27 +75,33 @@ struct TermSize setTermSize(struct TermSize termSize) {
     return termSize;
 }
 
-struct termios enterCustomTermMode () {
-
-    printf("\x1b[?1049h\x1b[H"); // Enter alt mode
-    
-    // Enter raw mode
-    struct termios originalTerm, rawTerm;
-    tcgetattr(STDIN_FILENO, &originalTerm);
-    
-    // Hides the cursor
-    printf("\033[?25l");
-    
+void setNonBlocking(struct termios originalTerm) {
+    struct termios rawTerm;
     rawTerm = originalTerm;
     cfmakeraw(&rawTerm);
     
     // Enables signal handling in the code
     rawTerm.c_lflag |= ISIG;
 
-    rawTerm.c_cc[VMIN] = 1;
+    rawTerm.c_cc[VMIN] = 0;
     rawTerm.c_cc[VTIME] = 0;
 
-    tcsetattr(STDIN_FILENO, TCSANOW, &rawTerm);
+    tcsetattr(STDIN_FILENO, TCSANOW, &rawTerm);   
+}
+
+struct termios enterCustomTermMode () {
+
+    printf("\x1b[?1049h\x1b[H"); // Enter alt mode
+    
+    // Enter raw mode
+    struct termios originalTerm;
+    tcgetattr(STDIN_FILENO, &originalTerm);
+    
+    // Hides the cursor
+    printf("\033[?25l");
+    
+    // Makes it so term can write non blockingly
+    setNonBlocking(originalTerm);
 
     fflush(stdout);
     
